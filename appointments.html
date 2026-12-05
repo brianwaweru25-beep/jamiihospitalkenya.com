@@ -53,18 +53,22 @@
 
   <!----- APPOINTMENT FORM + DETAILS ----->
   <section class="appt-wrap with-info">
-    <form class="contact-form" id="apptForm">
+    <form class="contact-form" id="apptForm" action="https://formsubmit.co/customercare@jamiihospitalkaratina.org" method="POST">
+      <input type="hidden" name="_subject" value="New appointment request from Jamii Hospital website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://jamiihospital.org/appointments.html?sent=1">
       <div class="form-row">
-        <input type="text" id="aName" placeholder="Name" required>
-        <input type="email" id="aEmail" placeholder="Email" required>
+        <input type="text" id="aName" name="name" placeholder="Name" required>
+        <input type="email" id="aEmail" name="email" placeholder="Email" required>
       </div>
       <div class="form-row">
-        <input type="tel" id="aPhone" placeholder="Phone" required>
-        <input type="text" id="aSubject" placeholder="Subject">
+        <input type="tel" id="aPhone" name="phone" placeholder="Phone" required>
+        <input type="text" id="aSubject" name="subject" placeholder="Subject">
       </div>
       <div class="form-row">
-        <input type="date" id="aDate" required>
-        <select id="aService" required>
+        <input type="date" id="aDate" name="preferred_date" required>
+        <select id="aService" name="service" required>
           <option value="" disabled selected hidden>Select Service</option>
           <option>General Medical Services</option>
           <option>Dental Care</option>
@@ -74,9 +78,9 @@
           <option>Other</option>
         </select>
       </div>
-      <textarea id="aMessage" placeholder="Tell us about your appointment" required></textarea>
+      <textarea id="aMessage" name="message" placeholder="Tell us about your appointment" required></textarea>
       <label class="consent">
-        <input type="checkbox" id="aConsent" required> I consent to the privacy policy on this website
+        <input type="checkbox" id="aConsent" name="privacy_consent" required> I consent to the privacy policy on this website
       </label>
       <button type="submit" class="submit-full">SUBMIT REQUEST</button>
     </form>
@@ -87,7 +91,7 @@
         <ul>
           <li><i class="fa-solid fa-phone"></i><span>Helpline: <a href="tel:+254720291624">+254 720 291624</a></span></li>
           <li><i class="fa-solid fa-phone"></i><span>Alternative line: <a href="tel:+254711122677">+254 711 122677</a></span></li>
-          <li><i class="fa-solid fa-envelope"></i><span><a href="mailto:jamiihospital@gmail.com">jamiihospital@gmail.com</a></span></li>
+          <li><i class="fa-solid fa-envelope"></i><span><a href="mailto:customercare@jamiihospitalkaratina.org">customercare@jamiihospitalkaratina.org</a></span></li>
           <li><i class="fa-solid fa-location-dot"></i><span>Kuguru Road, Mahiga / Sigoni area, Karatina<br>Next to PanAfric Girls High School, Nyeri County</span></li>
           <li><i class="fa-solid fa-inbox"></i><span>P.O. Box 1230, Karatina</span></li>
         </ul>
@@ -155,16 +159,6 @@
     /* only allow today or future dates */
     var d = new Date();
     aDate.min = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-
-    /* Opens the visitor's email app with the request filled in. */
-    var HOSPITAL_EMAIL = "jamiihospital@gmail.com";
-    document.getElementById("apptForm").addEventListener("submit", function(e){
-      e.preventDefault();
-      var body = "APPOINTMENT REQUEST\n\nName: " + aName.value + "\nEmail: " + aEmail.value + "\nPhone: " + aPhone.value +
-                 "\nService: " + aService.value + "\nPreferred date: " + aDate.value + "\n\n" + aMessage.value;
-      var subject = "Appointment request: " + aService.value + (aSubject.value ? " - " + aSubject.value : "");
-      location.href = "mailto:" + HOSPITAL_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-    });
   </script>
 </body>
 </html>
