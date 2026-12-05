@@ -53,11 +53,7 @@
 
   <!----- APPOINTMENT FORM + DETAILS ----->
   <section class="appt-wrap with-info">
-    <form class="contact-form" id="apptForm" action="https://formsubmit.co/customercare@jamiihospitalkaratina.org" method="POST">
-      <input type="hidden" name="_subject" value="New appointment request from Jamii Hospital website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://jamiihospital.org/appointments.html?sent=1">
+    <form class="contact-form" id="apptForm">
       <div class="form-row">
         <input type="text" id="aName" name="name" placeholder="Name" required>
         <input type="email" id="aEmail" name="email" placeholder="Email" required>
@@ -159,6 +155,23 @@
     /* only allow today or future dates */
     var d = new Date();
     aDate.min = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+
+    /* Open the visitor's configured email application with the appointment details. */
+    document.getElementById("apptForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var recipient = "customercare@jamiihospitalkaratina.org";
+      var subject = "Appointment request: " + aService.value +
+        (aSubject.value ? " - " + aSubject.value : "");
+      var body = "Name: " + aName.value + "\n" +
+                 "Email: " + aEmail.value + "\n" +
+                 "Phone: " + aPhone.value + "\n" +
+                 "Preferred date: " + aDate.value + "\n" +
+                 "Service: " + aService.value + "\n\n" +
+                 aMessage.value;
+      window.location.href = "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+    });
   </script>
 </body>
 </html>

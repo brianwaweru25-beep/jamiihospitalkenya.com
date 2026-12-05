@@ -53,11 +53,7 @@
 
   <!----- FORM + CONTACT INFO ----->
   <section class="contact-wrap">
-    <form class="contact-form" id="contactForm" action="https://formsubmit.co/customercare@jamiihospitalkaratina.org" method="POST">
-      <input type="hidden" name="_subject" value="New message from Jamii Hospital website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://jamiihospital.org/contact.html?sent=1">
+    <form class="contact-form" id="contactForm">
       <div class="form-row">
         <input type="text" id="cName" name="name" placeholder="Name" required>
         <input type="email" id="cEmail" name="email" placeholder="Email" required>
@@ -135,6 +131,19 @@
       a.addEventListener("click", function(e){
         if(window.innerWidth <= 700){ e.preventDefault(); this.parentElement.classList.toggle("open"); }
       });
+    });
+    /* Open the visitor's configured email application with the form details. */
+    document.getElementById("contactForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var recipient = "customercare@jamiihospitalkaratina.org";
+      var subject = cSubject.value;
+      var body = "Name: " + cName.value + "\n" +
+                 "Email: " + cEmail.value + "\n" +
+                 "Phone: " + cPhone.value + "\n\n" +
+                 cMessage.value;
+      window.location.href = "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
     });
   </script>
 </body>
