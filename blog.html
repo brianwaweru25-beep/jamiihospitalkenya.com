@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogs &amp; News | Jamii Hospital</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" crossorigin="anonymous">
+</head>
+<body>
+  <section class="header page-header slim">
+    <nav>
+      <a href="index.html"><img src="images/jamii-logo.png" alt="Jamii Hospital Logo"></a>
+      <div class="nav-links" id="navLinks">
+        <i class="fa-solid fa-xmark" onclick="closeMenu()"></i>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="has-drop"><a href="about.html">About Us</a>
+            <ul class="dropdown">
+              <li><a href="about.html#who">Who we are</a></li>
+              <li><a href="about.html#vision">Vision &amp; Mission</a></li>
+              <li><a href="about.html#values">Our Core Values</a></li>
+              <li><a href="about.html#management">The Management</a></li>
+            </ul>
+          </li>
+          <li class="has-drop"><a href="services.html">Our Services</a>
+            <ul class="dropdown">
+              <li><a href="services.html">Explore All Services</a></li>
+              <li><a href="services.html#general">General Medical</a></li>
+              <li><a href="services.html#dental">Dental Care</a></li>
+              <li><a href="services.html#emergency">Emergency Services</a></li>
+              <li><a href="services.html#laboratory">Laboratory Services</a></li>
+              <li><a href="services.html#pharmacy">Pharmacy Services</a></li>
+              <li><a href="services.html#paediatrics">Paediatric Services</a></li>
+            </ul>
+          </li>
+          <li><a href="blog.html">Blogs &amp; News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav-appt"><a href="appointments.html" class="appt-btn"><i class="fa-regular fa-comment-dots"></i> Appointments</a></li>
+        </ul>
+      </div>
+      <i class="fa-solid fa-bars" onclick="openMenu()"></i>
+    </nav>
+    <div class="page-title">
+      <h1>Blogs &amp; News</h1>
+      <p class="crumbs"><a href="index.html">Home</a> <i class="fa-solid fa-angles-right"></i> Blogs &amp; News</p>
+    </div>
+  </section>
+
+  <!-- EDIT: replace these sample posts with your real blogs and news -->
+    <section class="blog-section">
+    <p class="search-note" id="searchNote"></p>
+    <div class="blog-filter">
+      <button type="button" class="filter-btn" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="blog">Blogs</button>
+      <button type="button" class="filter-btn" data-filter="news">News</button>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+    <p class="no-posts" id="noPosts">No posts found. <a href="blog.html">Show all posts</a></p>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="images/jamii-logo.png" alt="Jamii Hospital Logo">
+        <p>Quality, compassionate healthcare for the Karatina community.</p>
+      </div>
+      <div class="footer-col">
+        <h4>NAVIGATION</h4>
+        <a href="about.html#who">Who we are</a>
+        <a href="about.html#vision">Our Mission</a>
+        <a href="services.html">Our Services</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="blog.html">Blogs &amp; News</a>
+      </div>
+      <div class="footer-col">
+        <h4>OUR SERVICES</h4>
+        <a href="services.html#paediatrics">Paediatric Services</a>
+        <a href="services.html#dental">Dental Care Services</a>
+        <a href="services.html#laboratory">Laboratory Services</a>
+        <a href="services.html#pharmacy">Pharmacy Services</a>
+        <a href="services.html">Explore All Services</a>
+      </div>
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="tel:+254720291624">Our Helpline</a>
+        <a href="contact.html">Careers</a>
+        <a href="contact.html">Feedback</a>
+        <a href="contact.html">Partnerships</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div><a href="#">PRIVACY POLICY</a> <span class="whats-new"><i class="fa-solid fa-bell"></i> WHAT'S NEW</span></div>
+      <span>COPYRIGHT &copy; 2026 JAMII HOSPITAL</span>
+    </div>
+  </footer>
+
+    <script src="posts.js"></script>
+  <script>
+    var navLinks = document.getElementById("navLinks");
+    function openMenu(){ navLinks.style.right = "0"; }
+    function closeMenu(){ navLinks.style.right = "-200px"; }
+    document.querySelectorAll(".has-drop > a").forEach(function(a){
+      a.addEventListener("click", function(e){
+        if(window.innerWidth <= 700){ e.preventDefault(); this.parentElement.classList.toggle("open"); }
+      });
+    });
+
+    /* build the cards from posts.js */
+    var grid = document.getElementById("blogGrid");
+    var params = new URLSearchParams(location.search);
+    var q = (params.get("q") || "").toLowerCase().trim();
+    var startType = params.get("type") || "all";
+
+    grid.innerHTML = POSTS.map(function(p){
+      var link = "post.html?id=" + p.id;
+      return '<article class="blog-card" data-type="' + p.type + '" data-text="' + (p.title + " " + p.excerpt).toLowerCase().replace(/"/g, "") + '">' +
+        '<a class="blog-img" href="' + link + '"><img src="images/' + p.image + '" alt="' + p.alt + '">' +
+        '<span class="blog-tag">' + (p.type === "news" ? "NEWS" : "BLOGS") + '</span></a>' +
+        '<div class="blog-body"><h3><a href="' + link + '">' + p.title + '</a></h3>' +
+        '<p class="blog-excerpt">' + p.excerpt + '</p>' +
+        '<a class="read-more" href="' + link + '">Read more &raquo;</a></div>' +
+        '<div class="blog-meta"><span>' + p.author.toUpperCase() + '</span><span>' + p.date.toUpperCase() + '</span></div></article>';
+    }).join("");
+
+    function applyFilter(type){
+      var shown = 0;
+      document.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.filter === type); });
+      document.querySelectorAll(".blog-card").forEach(function(card){
+        var ok = (type === "all" || card.dataset.type === type) && (!q || card.dataset.text.indexOf(q) > -1);
+        card.classList.toggle("hide", !ok);
+        if(ok) shown++;
+      });
+      document.getElementById("noPosts").style.display = shown ? "none" : "block";
+    }
+    document.querySelectorAll(".filter-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){ applyFilter(btn.dataset.filter); });
+    });
+    if(q){ document.getElementById("searchNote").textContent = 'Showing results for "' + params.get("q") + '"'; }
+    applyFilter(startType);
+  </script>
+</body>
+</html>

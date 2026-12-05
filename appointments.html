@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment | Jamii Hospital</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" crossorigin="anonymous">
+</head>
+<body>
+  <!----- BANNER ----->
+  <section class="header page-header slim">
+    <nav>
+      <a href="index.html"><img src="images/jamii-logo.png" alt="Jamii Hospital Logo"></a>
+      <div class="nav-links" id="navLinks">
+        <i class="fa-solid fa-xmark" onclick="closeMenu()"></i>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="has-drop"><a href="about.html">About Us</a>
+            <ul class="dropdown">
+              <li><a href="about.html#who">Who we are</a></li>
+              <li><a href="about.html#vision">Vision &amp; Mission</a></li>
+              <li><a href="about.html#values">Our Core Values</a></li>
+              <li><a href="about.html#management">The Management</a></li>
+            </ul>
+          </li>
+          <li class="has-drop"><a href="services.html">Our Services</a>
+            <ul class="dropdown">
+              <li><a href="services.html">Explore All Services</a></li>
+              <li><a href="services.html#general">General Medical</a></li>
+              <li><a href="services.html#dental">Dental Care</a></li>
+              <li><a href="services.html#emergency">Emergency Services</a></li>
+              <li><a href="services.html#laboratory">Laboratory Services</a></li>
+              <li><a href="services.html#pharmacy">Pharmacy Services</a></li>
+              <li><a href="services.html#paediatrics">Paediatric Services</a></li>
+            </ul>
+          </li>
+          <li><a href="blog.html">Blogs &amp; News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav-appt"><a href="appointments.html" class="appt-btn"><i class="fa-regular fa-comment-dots"></i> Appointments</a></li>
+        </ul>
+      </div>
+      <i class="fa-solid fa-bars" onclick="openMenu()"></i>
+    </nav>
+    <div class="page-title">
+      <h1>Appointments</h1>
+      <p class="crumbs"><a href="index.html">Home</a> <i class="fa-solid fa-angles-right"></i> Appointments</p>
+    </div>
+  </section>
+
+  <!----- APPOINTMENT FORM + DETAILS ----->
+  <section class="appt-wrap with-info">
+    <form class="contact-form" id="apptForm">
+      <div class="form-row">
+        <input type="text" id="aName" placeholder="Name" required>
+        <input type="email" id="aEmail" placeholder="Email" required>
+      </div>
+      <div class="form-row">
+        <input type="tel" id="aPhone" placeholder="Phone" required>
+        <input type="text" id="aSubject" placeholder="Subject">
+      </div>
+      <div class="form-row">
+        <input type="date" id="aDate" required>
+        <select id="aService" required>
+          <option value="" disabled selected hidden>Select Service</option>
+          <option>General Medical Services</option>
+          <option>Dental Care</option>
+          <option>Laboratory Services</option>
+          <option>Paediatrics</option>
+          <option>Pharmacy Services</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <textarea id="aMessage" placeholder="Tell us about your appointment" required></textarea>
+      <label class="consent">
+        <input type="checkbox" id="aConsent" required> I consent to the privacy policy on this website
+      </label>
+      <button type="submit" class="submit-full">SUBMIT REQUEST</button>
+    </form>
+
+    <div class="appt-side">
+      <aside class="contact-info">
+        <h3>Appointment Information</h3>
+        <ul>
+          <li><i class="fa-solid fa-phone"></i><span>Helpline: <a href="tel:+254720291624">+254 720 291624</a></span></li>
+          <li><i class="fa-solid fa-phone"></i><span>Alternative line: <a href="tel:+254711122677">+254 711 122677</a></span></li>
+          <li><i class="fa-solid fa-envelope"></i><span><a href="mailto:jamiihospital@gmail.com">jamiihospital@gmail.com</a></span></li>
+          <li><i class="fa-solid fa-location-dot"></i><span>Kuguru Road, Mahiga / Sigoni area, Karatina<br>Next to PanAfric Girls High School, Nyeri County</span></li>
+          <li><i class="fa-solid fa-inbox"></i><span>P.O. Box 1230, Karatina</span></li>
+        </ul>
+      </aside>
+      <div class="appt-steps">
+        <h4>How it works</h4>
+        <ol>
+          <li>Fill in the form with your preferred date and service.</li>
+          <li>Our team will call or email you to confirm.</li>
+          <li>Visit us on your appointment day.</li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="appt-note"><i class="fa-solid fa-circle-info"></i> For emergencies, please call <strong><a href="tel:+254720291624">+254 720 291624</a></strong> or come straight to our emergency department. Do not wait for an appointment.</p>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="images/jamii-logo.png" alt="Jamii Hospital Logo">
+        <p>Quality, compassionate healthcare for the Karatina community.</p>
+      </div>
+      <div class="footer-col">
+        <h4>NAVIGATION</h4>
+        <a href="about.html#who">Who we are</a>
+        <a href="about.html#vision">Our Mission</a>
+        <a href="services.html">Our Services</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="blog.html">Blogs &amp; News</a>
+      </div>
+      <div class="footer-col">
+        <h4>OUR SERVICES</h4>
+        <a href="services.html#paediatrics">Paediatric Services</a>
+        <a href="services.html#dental">Dental Care Services</a>
+        <a href="services.html#laboratory">Laboratory Services</a>
+        <a href="services.html#pharmacy">Pharmacy Services</a>
+        <a href="services.html">Explore All Services</a>
+      </div>
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="tel:+254720291624">Our Helpline</a>
+        <a href="contact.html">Careers</a>
+        <a href="contact.html">Feedback</a>
+        <a href="contact.html">Partnerships</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div><a href="#">PRIVACY POLICY</a> <span class="whats-new"><i class="fa-solid fa-bell"></i> WHAT'S NEW</span></div>
+      <span>COPYRIGHT &copy; 2026 JAMII HOSPITAL</span>
+    </div>
+  </footer>
+
+  <script>
+    var navLinks = document.getElementById("navLinks");
+    function openMenu(){ navLinks.style.right = "0"; }
+    function closeMenu(){ navLinks.style.right = "-200px"; }
+    document.querySelectorAll(".has-drop > a").forEach(function(a){
+      a.addEventListener("click", function(e){
+        if(window.innerWidth <= 700){ e.preventDefault(); this.parentElement.classList.toggle("open"); }
+      });
+    });
+
+    /* only allow today or future dates */
+    var d = new Date();
+    aDate.min = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+
+    /* Opens the visitor's email app with the request filled in. */
+    var HOSPITAL_EMAIL = "jamiihospital@gmail.com";
+    document.getElementById("apptForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var body = "APPOINTMENT REQUEST\n\nName: " + aName.value + "\nEmail: " + aEmail.value + "\nPhone: " + aPhone.value +
+                 "\nService: " + aService.value + "\nPreferred date: " + aDate.value + "\n\n" + aMessage.value;
+      var subject = "Appointment request: " + aService.value + (aSubject.value ? " - " + aSubject.value : "");
+      location.href = "mailto:" + HOSPITAL_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Jamii Hospital</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" crossorigin="anonymous">
+</head>
+<body>
+  <section class="header page-header slim">
+    <nav>
+      <a href="index.html"><img src="images/jamii-logo.png" alt="Jamii Hospital Logo"></a>
+      <div class="nav-links" id="navLinks">
+        <i class="fa-solid fa-xmark" onclick="closeMenu()"></i>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="has-drop"><a href="about.html">About Us</a>
+            <ul class="dropdown">
+              <li><a href="about.html#who">Who we are</a></li>
+              <li><a href="about.html#vision">Vision &amp; Mission</a></li>
+              <li><a href="about.html#values">Our Core Values</a></li>
+              <li><a href="about.html#management">The Management</a></li>
+            </ul>
+          </li>
+          <li class="has-drop"><a href="services.html">Our Services</a>
+            <ul class="dropdown">
+              <li><a href="services.html">Explore All Services</a></li>
+              <li><a href="services.html#general">General Medical</a></li>
+              <li><a href="services.html#dental">Dental Care</a></li>
+              <li><a href="services.html#emergency">Emergency Services</a></li>
+              <li><a href="services.html#laboratory">Laboratory Services</a></li>
+              <li><a href="services.html#pharmacy">Pharmacy Services</a></li>
+              <li><a href="services.html#paediatrics">Paediatric Services</a></li>
+            </ul>
+          </li>
+          <li><a href="blog.html">Blogs &amp; News</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="nav-appt"><a href="appointments.html" class="appt-btn"><i class="fa-regular fa-comment-dots"></i> Appointments</a></li>
+        </ul>
+      </div>
+      <i class="fa-solid fa-bars" onclick="openMenu()"></i>
+    </nav>
+    <div class="page-title">
+      <h1>Blogs &amp; News</h1>
+      <p class="crumbs"><a href="index.html">Home</a> <i class="fa-solid fa-angles-right"></i> Blogs &amp; News</p>
+    </div>
+  </section>
+
+  <section class="post-wrap">
+    <article class="post-main" id="postMain"></article>
+
+    <aside class="post-side">
+      <form class="side-search" action="blog.html" method="get">
+        <input type="text" name="q" placeholder="Search...">
+        <button type="submit">Search</button>
+      </form>
+      <h3 class="side-title">Explore More</h3>
+      <div id="sideList"></div>
+    </aside>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="images/jamii-logo.png" alt="Jamii Hospital Logo">
+        <p>Quality, compassionate healthcare for the Karatina community.</p>
+      </div>
+      <div class="footer-col">
+        <h4>NAVIGATION</h4>
+        <a href="about.html#who">Who we are</a>
+        <a href="about.html#vision">Our Mission</a>
+        <a href="services.html">Our Services</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="blog.html">Blogs &amp; News</a>
+      </div>
+      <div class="footer-col">
+        <h4>OUR SERVICES</h4>
+        <a href="services.html#paediatrics">Paediatric Services</a>
+        <a href="services.html#dental">Dental Care Services</a>
+        <a href="services.html#laboratory">Laboratory Services</a>
+        <a href="services.html#pharmacy">Pharmacy Services</a>
+        <a href="services.html">Explore All Services</a>
+      </div>
+      <div class="footer-col">
+        <h4>QUICK LINKS</h4>
+        <a href="contact.html">Contact us</a>
+        <a href="tel:+254720291624">Our Helpline</a>
+        <a href="contact.html">Careers</a>
+        <a href="contact.html">Feedback</a>
+        <a href="contact.html">Partnerships</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div><a href="#">PRIVACY POLICY</a> <span class="whats-new"><i class="fa-solid fa-bell"></i> WHAT'S NEW</span></div>
+      <span>COPYRIGHT &copy; 2026 JAMII HOSPITAL</span>
+    </div>
+  </footer>
+
+  <script src="posts.js"></script>
+  <script>
+    var navLinks = document.getElementById("navLinks");
+    function openMenu(){ navLinks.style.right = "0"; }
+    function closeMenu(){ navLinks.style.right = "-200px"; }
+    document.querySelectorAll(".has-drop > a").forEach(function(a){
+      a.addEventListener("click", function(e){
+        if(window.innerWidth <= 700){ e.preventDefault(); this.parentElement.classList.toggle("open"); }
+      });
+    });
+
+    var id = new URLSearchParams(location.search).get("id");
+    var post = POSTS.filter(function(p){ return p.id === id; })[0];
+    var main = document.getElementById("postMain");
+
+    if(!post){
+      main.innerHTML = '<h1>Post not found</h1><p class="post-date">Sorry, we could not find that post.</p><p><a class="read-more" href="blog.html">&laquo; Back to Blogs &amp; News</a></p>';
+    } else {
+      document.title = post.title + " | Jamii Hospital";
+      var tag = post.type === "news" ? "NEWS" : "BLOGS";
+      var cat = post.type === "news" ? "News" : "Blogs";
+      var url = encodeURIComponent(location.href), title = encodeURIComponent(post.title);
+
+      main.innerHTML =
+        '<div class="post-hero"><img src="images/' + post.image + '" alt="' + post.alt + '">' +
+          '<span class="post-tag"><i class="fa-solid fa-tags"></i> ' + tag + '</span>' +
+          '<span class="post-author">' + post.author + '</span></div>' +
+        '<h1>' + post.title + '</h1>' +
+        '<p class="post-date"><i class="fa-solid fa-calendar-days"></i> ' + post.date + '</p>' +
+        '<div class="post-body">' + post.body.map(function(t){
+          var trimmed = t.trim();
+          return trimmed.indexOf("<") === 0 ? trimmed : '<p>' + t + '</p>';
+        }).join("") +
+          '<p class="post-contact">' +
+            '<i class="fa-solid fa-location-dot"></i> You can find us on Kuguru Road, in the Mahiga / Sigoni area of Karatina, next to PanAfric Girls High School.<br>' +
+            '<i class="fa-solid fa-phone"></i> Need to talk to us or book an appointment? Call us today on +254 720 291624<br>' +
+            '<i class="fa-solid fa-calendar-check"></i> You can also book online on our <a href="appointments.html">Appointments</a> page.' +
+          '</p></div>' +
+        '<div class="post-footer">' +
+          '<div class="post-cat"><i class="fa-solid fa-hashtag"></i><span>Category : <a href="blog.html?type=' + post.type + '">' + cat + '</a></span></div>' +
+          '<div class="share"><span>Share it :</span><div class="share-links">' +
+            '<a href="https://www.facebook.com/sharer/sharer.php?u=' + url + '" target="_blank" rel="noopener" aria-label="Share on Facebook"><i class="fa-brands fa-facebook"></i></a>' +
+            '<a href="mailto:?subject=' + title + '&body=' + url + '" aria-label="Share by email"><i class="fa-solid fa-envelope"></i></a>' +
+            '<a href="https://twitter.com/intent/tweet?url=' + url + '&text=' + title + '" target="_blank" rel="noopener" aria-label="Share on Twitter"><i class="fa-brands fa-twitter"></i></a>' +
+            '<a href="https://www.linkedin.com/sharing/share-offsite/?url=' + url + '" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin"></i></a>' +
+          '</div></div></div>';
+    }
+
+    /* sidebar: other posts */
+    document.getElementById("sideList").innerHTML = POSTS.filter(function(p){ return !post || p.id !== post.id; }).slice(0, 5).map(function(p){
+      return '<a class="side-item" href="post.html?id=' + p.id + '"><img src="images/' + p.image + '" alt="' + p.alt + '"><div><h4>' + p.title + '</h4><small>' + p.date + '</small></div></a>';
+    }).join("");
+  </script>
+</body>
+</html>

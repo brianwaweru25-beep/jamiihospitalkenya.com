@@ -25,7 +25,6 @@
               <li><a href="about.html#vision">Vision &amp; Mission</a></li>
               <li><a href="about.html#values">Our Core Values</a></li>
               <li><a href="about.html#management">The Management</a></li>
-              <li><a href="about.html#clinics">Satellite Clinics</a></li>
             </ul>
           </li>
           <li class="has-drop"><a href="services.html">Our Services</a>
@@ -41,6 +40,7 @@
           </li>
           <li><a href="blog.html">Blogs &amp; News</a></li>
           <li><a href="contact.html">Contact</a></li>
+          <li class="nav-appt"><a href="appointments.html" class="appt-btn"><i class="fa-regular fa-comment-dots"></i> Appointments</a></li>
         </ul>
       </div>
       <i class="fa-solid fa-bars" onclick="openMenu()"></i>
@@ -70,8 +70,8 @@
     <div class="contact-info">
       <h3>Contact Information</h3>
       <ul>
-        <li><i class="fa-solid fa-globe"></i><span>www.jamiihospitalkaratina.org</span></li>
-        <li><i class="fa-solid fa-envelope"></i><span>customercare@jamiihospitalkaratina.org</span></li>
+        <li><i class="fa-solid fa-globe"></i><span><a href="https://jamiihospital.org/" target="_blank" rel="noopener">https://jamiihospital.org/</a></span></li>
+        <li><i class="fa-solid fa-envelope"></i><span>customercare@jamiihospital.org</span></li>
         <li><i class="fa-solid fa-phone"></i><span>Helpline: +254 720 291624</span></li>
         <li><i class="fa-solid fa-truck-medical"></i><span>Ambulance: +254 720 291624</span></li>
         <li><i class="fa-solid fa-location-dot"></i><span>Kuguru Road, Mahiga / Sigoni area, Karatina<br>Next to PanAfric Girls High School, Nyeri County</span></li>
@@ -134,7 +134,7 @@
     });
 
     /* Opens the visitor's email app with the message filled in. */
-    var HOSPITAL_EMAIL = "info@yourwebsite.com";   /* EDIT: your real email */
+    var HOSPITAL_EMAIL = "customercare@jamiihospital.org";
     document.getElementById("contactForm").addEventListener("submit", function(e){
       e.preventDefault();
       var body = "Name: " + cName.value + "\nEmail: " + cEmail.value + "\nPhone: " + cPhone.value + "\n\n" + cMessage.value;
