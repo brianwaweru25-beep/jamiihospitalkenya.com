@@ -732,6 +732,11 @@ footer{
     padding: 30px;
     text-align: center;
 }
+.vision-mission-card{
+    background-image: linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.84)), url("images/about-vision.png");
+    background-position: center;
+    background-size: cover;
+}
 .info-card h3{ color: var(--navy); margin: 14px 0 6px; }
 .info-card p{ color: var(--text); padding: 0; }
 .service-icon.big{ width: 64px; height: 64px; margin: auto; }
