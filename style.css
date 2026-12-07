@@ -1271,6 +1271,14 @@ a.read-more{ display: inline-block; text-decoration: none; }
 }
 .share-links a + a{ margin-left: -1px; }
 .share-links a:hover{ background: var(--red); color: #fff; }
+.share-links .share-facebook{ color: #1877F2; border-color: #1877F2; }
+.share-links .share-facebook:hover{ background: #1877F2; color: #fff; }
+.share-links .share-email{ color: #5F6368; border-color: #5F6368; }
+.share-links .share-email:hover{ background: #5F6368; color: #fff; }
+.share-links .share-x{ color: #000; border-color: #000; }
+.share-links .share-x:hover{ background: #000; color: #fff; }
+.share-links .share-linkedin{ color: #0A66C2; border-color: #0A66C2; }
+.share-links .share-linkedin:hover{ background: #0A66C2; color: #fff; }
 
 .post-side{
     background: var(--soft);
