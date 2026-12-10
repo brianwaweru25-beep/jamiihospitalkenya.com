@@ -1004,6 +1004,7 @@ body{ overflow-x: hidden; }
     vertical-align: middle;
 }
 .consent{ display: block; color: var(--navy); font-size: 14px; margin-bottom: 22px; }
+.consent a{ color: var(--red-dark); text-decoration: underline; }
 .submit-full{
     width: 100%;
     padding: 16px;
