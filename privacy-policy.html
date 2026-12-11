@@ -10,31 +10,40 @@
   <link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" crossorigin="anonymous">
   <style>
-    .pp-wrap{ max-width: 900px; margin: 0 auto; padding: 60px 20px 70px; color: var(--text); line-height: 1.75; font-size: 16px; }
-    .pp-wrap h2{ color: var(--navy); font-size: 24px; margin: 38px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--red); scroll-margin-top: 90px; }
-    .pp-wrap p{ margin-bottom: 14px; }
-    .pp-wrap ul{ margin: 0 0 16px 22px; }
-    .pp-wrap li{ margin-bottom: 8px; }
-    .pp-wrap a{ color: var(--red-dark); }
-    .pp-updated{ color: #718096; font-size: 14px; margin-bottom: 22px; }
-    .pp-note{ background: var(--soft); border-left: 5px solid var(--red); padding: 18px 22px; border-radius: 6px; margin: 22px 0; }
-    .pp-note p:last-child{ margin-bottom: 0; }
-    .pp-toc{ background: var(--soft); border-radius: 8px; padding: 18px 26px 10px; margin: 24px 0 8px; }
-    .pp-toc h3{ color: var(--navy); font-size: 17px; margin-bottom: 10px; }
-    .pp-toc ol{ columns: 2; column-gap: 40px; margin: 0 0 8px 20px; }
-    .pp-toc li{ margin-bottom: 4px; }
-    .pp-table{ width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 15px; }
-    .pp-table th{ background: var(--navy); color: #fff; text-align: left; padding: 10px 14px; }
-    .pp-table td{ padding: 10px 14px; border: 1px solid #d5dbe5; vertical-align: top; }
+    .pp-wrap{ max-width: 1120px; margin: 0 auto; padding: 56px 24px 80px; color: var(--text); line-height: 1.75; font-size: 16px; }
+    .pp-wrap p{ margin: 0 0 16px; padding: 0; color: var(--text); font-size: 16px; line-height: 1.75; }
+    .pp-wrap a{ color: var(--red-dark); text-underline-offset: 3px; }
+    .pp-wrap a:focus-visible{ outline: 3px solid var(--red); outline-offset: 3px; }
+    .pp-overview{ padding: clamp(24px, 4vw, 40px); border: 1px solid #e3e8ef; border-radius: 14px; background: linear-gradient(rgba(255,255,255,.91), rgba(255,255,255,.91)), url("images/check-up.png") center 42% / cover no-repeat; }
+    .pp-updated{ margin-bottom: 14px !important; color: var(--red-dark) !important; font-size: 13px !important; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    .pp-lead{ max-width: 850px; margin-bottom: 22px !important; font-size: 18px !important; line-height: 1.8 !important; }
+    .pp-note{ margin-top: 22px !important; padding-top: 14px !important; border-top: 1px solid #d5dbe5; }
+    .pp-toc{ margin: 30px 0 0; padding: 24px 0 0; border-top: 1px solid #d5dbe5; }
+    .pp-toc h2{ color: var(--navy); font-size: 20px; margin: 0 0 12px; }
+    .pp-toc ol{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; counter-reset: policy; }
+    .pp-toc li{ counter-increment: policy; min-width: 0; border-bottom: 1px solid #e6eaf0; }
+    .pp-toc a{ display: flex; gap: 10px; align-items: baseline; box-sizing: border-box; padding: 11px 0; color: var(--navy); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .pp-toc a::before{ content: counter(policy, decimal-leading-zero); color: var(--red-dark); font-size: 11px; font-weight: 700; }
+    .pp-toc a:hover{ color: var(--red-dark); }
+    .pp-sections{ display: grid; gap: 16px; margin-top: 28px; }
+    .pp-section{ padding: 26px clamp(20px, 4vw, 36px); border: 1px solid #e3e8ef; border-radius: 12px; background: linear-gradient(rgba(255,255,255,.93), rgba(255,255,255,.93)), url("images/check-up.png") center / cover no-repeat; scroll-margin-top: 24px; }
+    .pp-section h2{ margin: 0 0 16px; color: var(--navy); font-size: 21px; line-height: 1.35; }
+    .pp-section p:last-child, .pp-section ul:last-child{ margin-bottom: 0; }
+    .pp-section ul{ margin: 0 0 18px; padding-left: 22px; }
+    .pp-section li{ margin: 0 0 8px; padding-left: 4px; }
+    .pp-section li::marker{ color: var(--red); }
+    .pp-table{ width: 100%; min-width: 620px; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+    .pp-table th{ background: var(--navy); color: #fff; text-align: left; padding: 12px 14px; }
+    .pp-table td{ padding: 12px 14px; border: 1px solid #d5dbe5; vertical-align: top; }
     .pp-table tr:nth-child(even) td{ background: var(--soft); }
-    .pp-table-scroll{ overflow-x: auto; }
-    .pp-fill{ background: #fff3b0; padding: 0 4px; border-radius: 3px; }
-    @media (max-width: 700px){ .pp-toc ol{ columns: 1; } .pp-wrap h2{ font-size: 21px; } }
+    .pp-table-scroll{ overflow-x: auto; border-radius: 8px; }
+    @media (max-width: 800px){ .pp-toc ol{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px){ .pp-wrap{ padding: 32px 16px 52px; } .pp-toc{ padding-top: 20px; } .pp-toc ol{ grid-template-columns: 1fr; } .pp-section{ padding: 22px 18px; } .pp-section h2{ font-size: 19px; } .pp-lead{ font-size: 16px !important; } }
   </style>
 </head>
 <body>
   <!----- SLIM BANNER ----->
-  <section class="header page-header slim">
+  <section class="header page-header slim privacy-header">
     <nav>
       <a href="index.html"><img src="images/jamii-logo.png" alt="Jamii Hospital Logo"></a>
       <div class="nav-links" id="navLinks">
@@ -75,15 +84,15 @@
 
   <!----- PRIVACY POLICY ----->
   <main class="pp-wrap">
-    <p class="pp-updated">Last updated: 10 December 2026</p>
-    <p>Jamii Hospital respects your privacy. This policy explains what personal information we collect through this website, why we collect it, how we look after it, and the choices and rights you have under the Data Protection Act, 2019 of Kenya.</p>
+    <div class="pp-overview">
+      <p class="pp-updated">Last updated: 10 December 2026</p>
+      <p class="pp-lead">Jamii Hospital respects your privacy. This policy explains what personal information we collect through this website, why we collect it, how we look after it, and the choices and rights you have under the Data Protection Act, 2019 of Kenya.</p>
 
-    <div class="pp-note">
-      <p><strong>In an emergency, do not use the website forms.</strong> Call our 24-hour helpline and ambulance line on <a href="tel:+254720291624">+254 720 291624</a> or come straight to our emergency department.</p>
+      <p class="pp-note"><strong>For emergency care, call Jamii Hospital's 24-hour helpline at <a href="tel:+254720291624">+254 720 291624</a> or come directly to the emergency department.</strong> Please do not use the website forms for emergencies.</p>
     </div>
 
-    <nav class="pp-toc" aria-label="Contents">
-      <h3>Contents</h3>
+    <nav class="pp-toc" aria-label="Privacy policy contents">
+      <h2>On this page</h2>
       <ol>
         <li><a href="#who">Who we are</a></li>
         <li><a href="#collect">What we collect</a></li>
@@ -100,9 +109,13 @@
       </ol>
     </nav>
 
+    <div class="pp-sections">
+    <section class="pp-section" aria-labelledby="who">
     <h2 id="who">1. Who we are</h2>
     <p>Jamii Hospital, Kuguru Road, Mahiga / Sigoni area, Karatina, Nyeri County, Kenya (P.O. Box 1230, Karatina), is the data controller for personal information collected through this website.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="collect">
     <h2 id="collect">2. What we collect</h2>
     <p>We only collect the information you choose to send us through the website.</p>
     <div class="pp-table-scroll">
@@ -116,7 +129,9 @@
       </table>
     </div>
     <p>Information about your health is sensitive. <strong>Please do not include detailed medical history, test results or diagnoses in the message box.</strong> Share these with our clinical team in person, where they can be handled in your patient record.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="use">
     <h2 id="use">3. How we use your information</h2>
     <p>We use what you send us to:</p>
     <ul>
@@ -126,7 +141,9 @@
       <li>meet our legal and professional obligations.</li>
     </ul>
     <p>Our basis for doing this is your consent, which you give by submitting a form (and, on the appointment form, by ticking the consent box), together with our need to respond to the request you made. You may withdraw your consent at any time by contacting us (see section 12). We do not sell your information and we do not use it for advertising.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="share">
     <h2 id="share">4. Who we share it with</h2>
     <p>Your information is handled by Jamii Hospital staff who need it to deal with your request, such as customer care, reception and the relevant clinical department. We do not share it with anyone else unless:</p>
     <ul>
@@ -135,7 +152,9 @@
       <li>it is necessary to protect someone's life or safety.</li>
     </ul>
     <p>The website forms work by preparing an email from your own device to our customer care address. That email is handled by your email provider and ours, and should be treated with the same care as any other private email.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="thirdparty">
     <h2 id="thirdparty">5. Third-party services on this website</h2>
     <p>To work properly, this website loads some resources from other providers. When a page loads, these providers receive technical information such as your IP address and browser type, under their own privacy policies:</p>
     <ul>
@@ -144,16 +163,24 @@
       <li><strong>Google Maps</strong>, which shows our location on the Contact page and opens when you choose "View direction"; and</li>
       <li><strong>Facebook, X and LinkedIn</strong>, only if you click a share button on a blog article.</li>
     </ul>
+    </section>
 
+    <section class="pp-section" aria-labelledby="cookies">
     <h2 id="cookies">6. Cookies</h2>
     <p>This website does not use analytics or advertising cookies. Embedded content from the providers above, such as Google Maps, may set its own cookies. You can block or delete cookies in your browser settings, and the site will still work.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="keep">
     <h2 id="keep">7. How long we keep it</h2>
     <p>We keep website enquiries and appointment requests for up to 12 months after we last deal with them, then delete them securely. If your request leads to treatment, the clinical information we record becomes part of your patient record and is kept for the period required by Kenyan health regulations.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="security">
     <h2 id="security">8. How we protect it</h2>
     <p>We limit access to your information to staff who need it, and we keep our systems and email accounts protected with passwords and other appropriate safeguards. No method of sending information over the internet is completely secure, so please share only what is needed.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="rights">
     <h2 id="rights">9. Your rights</h2>
     <p>Under the Data Protection Act, 2019 you have the right to:</p>
     <ul>
@@ -166,13 +193,19 @@
       <li>withdraw your consent at any time.</li>
     </ul>
     <p>To use any of these rights, contact us using the details in section 12. We will respond within the time required by law. We may ask you to confirm your identity first so that your information is not disclosed to the wrong person.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="children">
     <h2 id="children">10. Children</h2>
     <p>Our website is meant for adults. If you are contacting us about a child, for example to book a paediatric appointment, please do so as the child's parent or guardian.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="changes">
     <h2 id="changes">11. Changes to this policy</h2>
     <p>We may update this policy from time to time. The "last updated" date at the top shows when it was last changed, and the latest version is always on this page.</p>
+    </section>
 
+    <section class="pp-section" aria-labelledby="contact">
     <h2 id="contact">12. Contact and complaints</h2>
     <p>For any question about this policy or your personal data, contact the Jamii Hospital customer care team:</p>
     <ul>
@@ -182,6 +215,8 @@
       <li>Visit: Kuguru Road, Mahiga / Sigoni area, Karatina, next to PanAfric Girls High School</li>
     </ul>
     <p>If you are not satisfied with how we have handled your information, you have the right to complain to the Office of the Data Protection Commissioner at <a href="https://www.odpc.go.ke" target="_blank" rel="noopener">www.odpc.go.ke</a>.</p>
+    </section>
+    </div>
   </main>
 
   <footer>

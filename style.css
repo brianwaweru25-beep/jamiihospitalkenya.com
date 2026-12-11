@@ -23,7 +23,7 @@ html{ scroll-behavior: smooth; }
     background: var(--navy);
 }
 
-/* Moving background: swap these 3 images for your best hospital photos */
+/* Moving background: swap these images for your best hospital photos */
 .hero-slides{
     position: absolute;
     inset: 0;
@@ -35,12 +35,13 @@ html{ scroll-behavior: smooth; }
     background-size: cover;
     background-position: center;
     opacity: 0;
-    animation: slideshow 24s infinite;   /* 4 images x 6s */
+    animation: slideshow 30s infinite;   /* 5 images x 6s */
 }
 .slide:nth-child(1){ background-image: url("images/background.png");          animation-delay: 0s; }
 .slide:nth-child(2){ background-image: url("images/paedriatrics image.png");  animation-delay: 6s; }
 .slide:nth-child(3){ background-image: url("images/branches.jpeg");           animation-delay: 12s; }
 .slide:nth-child(4){ background-image: url("images/pharmacy.png");            animation-delay: 18s; }
+.slide:nth-child(5){ background-image: url("images/check-up.png");            animation-delay: 24s; }
 
 @keyframes slideshow{
     0%   { opacity: 0; transform: scale(1); }
@@ -169,8 +170,50 @@ nav .fa-solid{
     text-align: center;
 }
 .services{ padding-top: 100px; }
-.branches{ padding-top: 60px; }
-.facilities{ width: 90%; padding-top: 80px; padding-bottom: 80px; }
+.branches{ padding: 60px 0 80px; }
+.facilities{
+    width: 100%;
+    padding: 80px 5%;
+    box-sizing: border-box;
+    background:
+        linear-gradient(rgba(4, 9, 30, 0.58), rgba(4, 9, 30, 0.72)),
+        url("images/laboratory-services.png") center / cover no-repeat;
+}
+.facilities > p{ color: rgba(255, 255, 255, 0.9); }
+.facilities .row{ justify-content: center; gap: 26px; margin-top: 32px; }
+.facilities .facilities-col{
+    flex-basis: calc(33.333% - 18px);
+    min-height: 360px;
+    padding: 0;
+    background: rgba(4, 9, 30, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 3px solid var(--red);
+    border-radius: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(3px);
+    text-align: left;
+}
+.facilities .facilities-col:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(4, 9, 30, 0.13);
+}
+.facilities .facilities-col img{
+    height: 220px;
+    margin: 0;
+    object-fit: cover;
+}
+.facilities .facilities-col h3{
+    color: #fff;
+    padding: 20px 22px 0;
+    margin: 0;
+    font-size: 19px;
+}
+.facilities .facilities-col p{
+    color: rgba(255, 255, 255, 0.82);
+    padding: 8px 22px 22px;
+    font-size: 14px;
+    line-height: 1.7;
+}
 
 h1{
     font-size: 36px;
@@ -179,6 +222,7 @@ h1{
 .services h1, .branches h1, .facilities h1{
     color: var(--navy);
 }
+.facilities h1{ color: #fff; }
 /* small red bar under each section heading */
 .services h1::after, .branches h1::after, .facilities h1::after{
     content: '';
@@ -453,6 +497,8 @@ p{
 
 @media (max-width: 600px){
     .branches, .facilities{ width: 90%; }
+    .branches{ padding-bottom: 60px; }
+    .facilities{ width: 100%; padding: 60px 5%; }
     .row{ flex-direction: column; }
     .services-col, .facilities-col{
         flex-basis: 100%;
@@ -862,6 +908,11 @@ body{ overflow-x: hidden; }
     background:
         linear-gradient(90deg, rgba(4,9,30,0.92) 0%, rgba(4,9,30,0.8) 55%, rgba(244,67,54,0.9) 100%),
         url("images/general.png") center / cover no-repeat;
+}
+.page-header.slim.privacy-header{
+    background:
+        linear-gradient(90deg, rgba(4,9,30,0.92) 0%, rgba(4,9,30,0.8) 55%, rgba(244,67,54,0.9) 100%),
+        url("images/check-up.png") center / cover no-repeat;
 }
 .page-header.slim::before{ display: none; }
 .page-header.slim .page-title{
